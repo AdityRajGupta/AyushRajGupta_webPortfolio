@@ -88,7 +88,7 @@ export default function Contact({
             color: isDark ? "#7a768e" : "#6b7280",
           }}
         >
-          Oracle · Backend Dev · Bengalore 
+          Oracle · Backend Dev · Bengaluru 
         </p>
 
         <a

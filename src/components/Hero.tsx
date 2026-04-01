@@ -94,7 +94,7 @@ export default function Hero() {
             lineHeight: 1.6,
           }}
         >
-          Most developers write code. I write{" "}
+          Crafting Intelligence into Every{" "}
           <strong style={{ color: "var(--color-teal)", fontStyle: "normal" }}>
             {personalInfo.heroSubtitleHighlight}
           </strong>
