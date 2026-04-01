@@ -29,22 +29,28 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Ayush Raj Gupta — ML Engineer & Data Scientist",
+  title: "Ayush Raj Gupta — GenAI Backend Developer | FinTech ",
   description:
     "Oracle Software Developer with Expertise in Java, Data Science, and Machine Learning. Building scalable solutions in fintech, security, and data-driven decision-making.",
   keywords: [
     "Ayush Raj Gupta",
-    "ML Engineer",
-    "Data Scientist",
+    "GenAI Backend Developer",
+    "AI and ML Enthusiast",
     "Oracle Developer",
-    "Java Developer",
-    "Portfolio",
+    "Banking System Developer",
+    "FinTech",
   ],
   openGraph: {
-    title: "Ayush Raj Gupta — The ML Mind You Need",
+    title: "Ayush Raj Gupta — The GenAI Mind You Need",
     description:
       "GenAI Backend Developer · Oracle · Building FinTech Systems",
     type: "website",
+    images: [{ url: "/logo.svg" }],
+  },
+  icons: {
+    icon: "/logo.svg",
+    shortcut: "/logo.svg",
+    apple: "/logo.svg",
   },
 };
 

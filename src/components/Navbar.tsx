@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
@@ -70,13 +71,14 @@ export default function Navbar({ visible }: { visible: boolean }) {
           >
             <a
               href="#"
-              className="text-base font-extrabold no-underline pr-6"
+              className="text-base font-extrabold no-underline pr-6 inline-flex items-center gap-2"
               style={{
                 color: isDark ? "#eeeaff" : "#1a1a2e",
                 letterSpacing: -0.5,
                 borderRight: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
               }}
             >
+              <Image src="/logo.svg" alt="Ayush Portfolio Logo" width={18} height={18} />
               ARG<sup style={{ color: "var(--color-violet)" }}>✦</sup>
             </a>
 
