@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ayush Raj Gupta — The ML Mind You Need",
     description:
-      "Data Scientist · ML Engineer · Oracle Software Developer",
+      "GenAI Backend Developer · Oracle · Building FinTech Systems",
     type: "website",
   },
 };

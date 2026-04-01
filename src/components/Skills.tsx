@@ -8,6 +8,8 @@ import { motion } from "framer-motion";
 export default function Skills() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const getSkillUrl = (skill: string) =>
+    `https://www.google.com/search?q=${encodeURIComponent(skill)}`;
 
   return (
     <section className="px-[6%] md:px-[10%] py-24 relative z-[1]">
@@ -75,9 +77,12 @@ export default function Skills() {
                   {category.label}:
                 </span>
                 {category.skills.map((skill, skillIndex) => (
-                  <motion.span
+                  <motion.a
                     key={`${category.label}-${skill}-${skillIndex}`}
-                    className="px-3.5 py-1.5 rounded-full transition-colors duration-150 cursor-default"
+                    href={getSkillUrl(skill)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-1.5 rounded-full transition-colors duration-150 cursor-pointer no-underline"
                     whileHover={{ y: -0.5 }}
                     style={{
                       fontFamily: "var(--font-dm-mono)",
@@ -89,7 +94,7 @@ export default function Skills() {
                     }}
                   >
                     {skill}
-                  </motion.span>
+                  </motion.a>
                 ))}
               </div>
             </motion.div>

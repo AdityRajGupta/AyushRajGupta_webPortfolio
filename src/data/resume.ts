@@ -8,12 +8,12 @@ export const personalInfo = {
   resumeUrl:
     "https://drive.google.com/file/d/12gkRb50z488VH2pEcLJgslDu1ZbdmGuL/view?usp=sharing",
   tagline: "Oracle Application Developer",
-  heroHeadline: ["The Only", "Backend Developer", "You Need."],
+  heroHeadline: ["The Only", " GenAI Backend Developer", "You Need."],
   heroSubtitle:
     'Crafting Intelligence into Every Layer of the Stack',
   heroSubtitleHighlight: "Layer of the Stack",
   heroDescription:
-    "Data Scientist · ML Engineer · The guy who actually ships.",
+    "GenAI Backend Developer · Oracle · Building FinTech Systems · The guy who actually ships.",
   profileSummary:
     "🚀 Namaste!\n Oracle Software Developer with Expertise in Java, Data Science, and Machine Learning. Focused on developing scalable solutions in financial technology, improving security, and optimizing data-driven decision-making. Strong background in automation, analytics, and software engineering, contributing to efficient system performance and strategic advancements in technology-driven business solutions. 🚀✨",
 };
@@ -40,7 +40,7 @@ export const skills = [
 export const stats = [
   { value: "12+", label: "Projects Shipped" },
   { value: "2+", label: "Years of Experience" },
-  { value: "1", label: "Published Paper" },
+  { value: "1↑", label: "Published Paper" },
   { value: "∞", label: "Curiosity" },
 ];
 
@@ -205,7 +205,7 @@ export const experiences: Experience[] = [
 export const education = [
   {
     degree: "B. Tech in Computer Science Engineering",
-    specialization: "IoT",
+    specialization: "Internet of Things",
     institution: "Vellore Institute of Technology, Tamil Nadu",
     year: "Aug 2024",
     grade: "CGPA: 9.02/10.0",
