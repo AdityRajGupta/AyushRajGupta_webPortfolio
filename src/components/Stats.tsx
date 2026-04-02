@@ -10,11 +10,11 @@ export default function Stats() {
 
   return (
     <ScrollReveal>
-      <div className="flex gap-4 justify-center px-[6%] md:px-[10%] py-10 relative z-[1] flex-wrap">
+      <div className="flex gap-2 md:gap-4 justify-center px-[3%] md:px-[10%] py-5 md:py-10 relative z-[1] flex-nowrap overflow-x-auto">
         {stats.map((stat, i) => (
           <div
             key={i}
-            className="px-8 py-6 rounded-2xl text-center transition-transform duration-300 hover:-translate-y-1"
+            className="px-2 md:px-8 py-2 md:py-6 rounded-lg md:rounded-2xl text-center transition-transform duration-300 hover:-translate-y-1 min-w-[76px] md:min-w-[140px] shrink-0"
             style={{
               background: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.03)",
               backdropFilter: "blur(20px)",
@@ -24,9 +24,9 @@ export default function Stats() {
             <span
               className="block font-black"
               style={{
-                fontSize: "clamp(28px, 4vw, 48px)",
+                 fontSize: "clamp(12px, 4vw, 48px)",
                 color: "var(--color-violet)",
-                letterSpacing: -2,
+                letterSpacing: -1,
               }}
             >
               {stat.value}
@@ -35,8 +35,8 @@ export default function Stats() {
               className="block uppercase mt-1.5"
               style={{
                 fontFamily: "var(--font-dm-mono)",
-                fontSize: 10,
-                letterSpacing: 3,
+                 fontSize: 6,
+                 letterSpacing: 0.7,
                 color: isDark ? "#7a768e" : "#6b7280",
               }}
             >

@@ -11,7 +11,7 @@ export default function Projects() {
   const isDark = theme === "dark";
 
   return (
-    <section className="px-[6%] md:px-[10%] py-24 relative z-[1]" id="work">
+    <section className="px-[5%] md:px-[10%] py-10 md:py-24 relative z-[1]" id="work">
       <ScrollReveal>
         <span
           className="block mb-3.5"
@@ -26,12 +26,12 @@ export default function Projects() {
           02. Work Protfolio
         </span>
         <h2
-          className="mb-14"
+          className="mb-6 md:mb-14"
           style={{
-            fontSize: "clamp(32px, 5vw, 60px)",
+            fontSize: "clamp(22px, 6vw, 60px)",
             fontWeight: 900,
             lineHeight: 0.95,
-            letterSpacing: -2,
+            letterSpacing: -1.2,
             color: isDark ? "#eeeaff" : "#1a1a2e",
           }}
         >
@@ -49,11 +49,11 @@ export default function Projects() {
         </h2>
       </ScrollReveal>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-1.5 md:gap-4">
         {projects.map((project, i) => (
           <ScrollReveal key={project.index} delay={i * 0.08}>
             <div
-              className="group p-8 rounded-2xl relative overflow-hidden transition-all duration-300 hover:scale-[1.05] hover:-translate-y-1 hover:shadow-xl h-full"
+              className="group p-2.5 md:p-8 rounded-lg md:rounded-2xl relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:shadow-xl h-full"
               style={{
                 background: isDark
                   ? "rgba(255,255,255,0.04)"
@@ -89,7 +89,7 @@ export default function Projects() {
 
               <div className="relative z-10">
                 {project.image && (
-                  <div className="relative w-full h-40 rounded-xl overflow-hidden mb-5">
+                  <div className="relative w-full h-16 md:h-40 rounded-md md:rounded-xl overflow-hidden mb-2 md:mb-5">
                     <Image
                       src={project.image}
                       alt={project.name}
@@ -107,12 +107,12 @@ export default function Projects() {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between mb-1.5 md:mb-4">
                   <span
                     style={{
                       fontFamily: "var(--font-dm-mono)",
-                      fontSize: 10,
-                      letterSpacing: 3,
+                       fontSize: 6.5,
+                       letterSpacing: 1,
                       color: isDark ? "#7a768e" : "#9ca3af",
                     }}
                   >
@@ -123,7 +123,7 @@ export default function Projects() {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                       className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200"
                       style={{ color: "var(--color-violet)" }}
                     >
                       <ExternalLink size={14} />
@@ -131,35 +131,35 @@ export default function Projects() {
                   )}
                 </div>
 
-                <h3
-                  className="text-lg font-bold mb-2.5 leading-snug"
+                 <h3
+                   className="text-[11px] md:text-lg font-bold mb-1 md:mb-2.5 leading-snug"
                   style={{ color: isDark ? "#eeeaff" : "#1a1a2e" }}
                 >
                   {project.name}
                 </h3>
 
-                <p
-                  className="mb-4"
-                  style={{
-                    fontFamily: "var(--font-dm-mono)",
-                    fontSize: 11,
-                    color: isDark ? "#7a768e" : "#6b7280",
-                    lineHeight: 1.8,
-                  }}
-                >
-                  {project.description}
-                </p>
+                 <p
+                   className="mb-1.5 md:mb-4"
+                   style={{
+                     fontFamily: "var(--font-dm-mono)",
+                     fontSize: 7.5,
+                     color: isDark ? "#7a768e" : "#6b7280",
+                     lineHeight: 1.35,
+                   }}
+                 >
+                   {project.description}
+                 </p>
 
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1 rounded-full transition-all duration-200 group-hover:border-violet-400/40"
-                      style={{
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: 9,
-                        letterSpacing: 2,
-                        textTransform: "uppercase",
+                 <div className="flex flex-wrap gap-1 md:gap-2">
+                   {project.tags.map((tag) => (
+                     <span
+                       key={tag}
+                       className="px-1.5 py-0.5 md:px-3 md:py-1 rounded-full transition-all duration-200 group-hover:border-violet-400/40"
+                       style={{
+                         fontFamily: "var(--font-dm-mono)",
+                         fontSize: 6,
+                         letterSpacing: 0.7,
+                         textTransform: "uppercase",
                         border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
                         color: isDark ? "#7a768e" : "#6b7280",
                       }}

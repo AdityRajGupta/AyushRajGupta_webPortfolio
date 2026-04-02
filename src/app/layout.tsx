@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, DM_Mono, Bebas_Neue, Lora } from "next/font/google";
 import { ThemeProvider } from "@/context/ThemeContext";
 import "./globals.css";
@@ -29,6 +29,7 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://adityrajgupta.github.io"),
   title: "Ayush Raj Gupta — GenAI Backend Developer | FinTech ",
   description:
     "Oracle Software Developer with Expertise in Java, Data Science, and Machine Learning. Building scalable solutions in fintech, security, and data-driven decision-making.",
@@ -52,6 +53,14 @@ export const metadata: Metadata = {
     shortcut: "/logo.svg",
     apple: "/logo.svg",
   },
+  manifest: "/manifest.webmanifest",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({
@@ -61,18 +70,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                var theme = localStorage.getItem('theme') || 'dark';
-                document.documentElement.setAttribute('data-theme', theme);
-              })();
-            `,
-          }}
-        />
-      </head>
+      <head />
       <body
         className={`${outfit.variable} ${dmMono.variable} ${bebasNeue.variable} ${lora.variable} antialiased`}
         style={{ fontFamily: "var(--font-outfit)" }}

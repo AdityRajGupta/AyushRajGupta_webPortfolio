@@ -13,15 +13,15 @@ export default function Hero() {
   const cubeDepth = [3, 2, 1];
 
   return (
-    <section className="min-h-[88vh] flex items-center px-[6%] md:px-[10%] pt-24 pb-14 relative z-[1]">
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,640px)_1px_1fr] items-center gap-10 w-full">
+    <section className="min-h-[62vh] md:min-h-[88vh] flex items-center px-[6%] md:px-[10%] pt-14 md:pt-24 pb-8 md:pb-14 relative z-[1]">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,640px)_1px_1fr] items-center gap-4 md:gap-10 w-full">
       <div className="max-w-[640px]">
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.6 }}
-          className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full mb-8"
+          className="inline-flex items-center gap-1.5 px-2.5 md:px-5 py-1 md:py-2 rounded-full mb-3 md:mb-8"
           style={{
             background: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)",
             backdropFilter: "blur(20px)",
@@ -36,7 +36,7 @@ export default function Hero() {
             }}
           />
           <span
-            className="text-[10px] uppercase tracking-[3px]"
+            className="text-[7px] md:text-[10px] uppercase tracking-[1px] md:tracking-[3px]"
             style={{
               fontFamily: "var(--font-dm-mono)",
               color: isDark ? "#7a768e" : "#6b7280",
@@ -52,12 +52,12 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.3, 0, 0, 1], delay: 1.75 }}
-          className="mb-8"
+          className="mb-3 md:mb-8"
           style={{
-            fontSize: "clamp(52px, 9vw, 118px)",
+            fontSize: "clamp(24px, 7.2vw, 118px)",
             fontWeight: 900,
-            lineHeight: 0.88,
-            letterSpacing: -4,
+            lineHeight: 0.9,
+            letterSpacing: -1.2,
           }}
         >
           <span
@@ -85,14 +85,14 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.7, delay: 1.95 }}
-          className="mb-11 max-w-[560px]"
+          className="mb-4 md:mb-11 max-w-[560px]"
           style={{
-            fontFamily: "var(--font-lora)",
-            fontStyle: "italic",
-            fontSize: "clamp(17px, 2.2vw, 24px)",
-            color: isDark ? "#7a768e" : "#6b7280",
-            lineHeight: 1.6,
-          }}
+             fontFamily: "var(--font-lora)",
+             fontStyle: "italic",
+             fontSize: "clamp(10px, 2.9vw, 24px)",
+             color: isDark ? "#7a768e" : "#6b7280",
+             lineHeight: 1.4,
+           }}
         >
           Crafting Intelligence into Every{" "}
           <strong style={{ color: "var(--color-teal)", fontStyle: "normal" }}>
@@ -136,11 +136,11 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.7, delay: 2.1 }}
-          className="flex gap-3.5 flex-wrap"
+          className="flex gap-5 md:gap-3 flex-wrap"
         >
           <a
             href="#work"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-white text-[11px] uppercase tracking-[2px] no-underline transition-all duration-300 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1 md:gap-2 px-3 md:px-8 py-2 md:py-4 rounded-full text-white text-[8px] md:text-[11px] uppercase tracking-[1px] md:tracking-[2px] no-underline transition-all duration-300 hover:-translate-y-0.5"
             style={{
               fontFamily: "var(--font-dm-mono)",
               background: "var(--color-violet)",
@@ -153,7 +153,7 @@ export default function Hero() {
             href={personalInfo.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-[11px] uppercase tracking-[2px] no-underline transition-all duration-200"
+            className="inline-flex items-center gap-1 md:gap-2 px-3 md:px-8 py-2 md:py-4 rounded-full text-[8px] md:text-[11px] uppercase tracking-[1px] md:tracking-[2px] no-underline transition-all duration-200"
             style={{
               fontFamily: "var(--font-dm-mono)",
               border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
@@ -206,6 +206,31 @@ export default function Hero() {
                   ))}
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="lg:hidden flex justify-center mt-1 mb-1 pointer-events-none">
+        <div className="hero-cube-panel hero-cube-panel-mobile">
+          <div className="hero-cube-viewport hero-cube-viewport-mobile">
+            <div className="hero-cube-rotator hero-cube-rotator-mobile">
+              <div className="hero-cube-container hero-cube-container-mobile" aria-hidden="true">
+                {[0, 1, 2].map((cube) => (
+                  <div key={`mobile-${cube}`} className="hero-cube">
+                    {cubeRows.map((x) => (
+                      <div
+                        key={`mobile-${cube}-${x}`}
+                        className="hero-cube-column"
+                        style={{ "--x": x, "--y": 0 } as CSSProperties}
+                      >
+                        {cubeDepth.map((i) => (
+                          <span key={`mobile-${cube}-${x}-${i}`} style={{ "--i": i } as CSSProperties} />
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

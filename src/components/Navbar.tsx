@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 import { personalInfo } from "@/data/resume";
 
@@ -16,7 +16,6 @@ const navLinks = [
 
 export default function Navbar({ visible }: { visible: boolean }) {
   const { theme, toggleTheme } = useTheme();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [clock, setClock] = useState("");
   const isDark = theme === "dark";
@@ -47,12 +46,13 @@ export default function Navbar({ visible }: { visible: boolean }) {
   return (
     <AnimatePresence>
       {visible && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[1000] flex items-center gap-2">
+        <>
+          <div className="fixed top-1 md:top-5 left-1/2 -translate-x-1/2 z-[1000] flex items-center gap-1.5 w-[92vw] md:w-auto justify-center">
           <motion.nav
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className={`flex items-center rounded-full transition-all duration-300 ${
+            className={`flex items-center rounded-full transition-all duration-300 w-full md:w-auto ${
               scrolled ? "shadow-2xl" : ""
             }`}
               style={{
@@ -66,21 +66,48 @@ export default function Navbar({ visible }: { visible: boolean }) {
                 backdropFilter: scrolled ? "blur(28px)" : "blur(20px)",
                 WebkitBackdropFilter: scrolled ? "blur(28px)" : "blur(20px)",
                 border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
-                padding: "10px 10px 10px 24px",
+                padding: "6px 8px 6px 10px",
               }}
           >
             <a
               href="#"
-              className="text-base font-extrabold no-underline pr-6 inline-flex items-center gap-2"
+              className="text-[11px] md:text-base font-extrabold no-underline pr-3 md:pr-6 inline-flex items-center gap-1.5 md:gap-2"
               style={{
                 color: isDark ? "#eeeaff" : "#1a1a2e",
                 letterSpacing: -0.5,
                 borderRight: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
               }}
             >
-              <Image src="/logo.svg" alt="Ayush Portfolio Logo" width={18} height={18} />
+              <Image src="/logo.svg" alt="Ayush Portfolio Logo" width={14} height={14} />
               ARG<sup style={{ color: "var(--color-violet)" }}>✦</sup>
             </a>
+
+            <div className="flex md:hidden items-center gap-1 pl-2">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="px-1.5 py-1 rounded-md text-[7px] uppercase tracking-[0.7px] no-underline"
+                  style={{
+                    fontFamily: "var(--font-dm-mono)",
+                    color: isDark ? "#7a768e" : "#6b7280",
+                    background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)",
+                  }}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <span
+                className="px-1.5 py-1 rounded-md text-[7px] tracking-[0.7px]"
+                style={{
+                  fontFamily: "var(--font-dm-mono)",
+                  color: isDark ? "#eeeaff" : "#1a1a2e",
+                  background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.03)",
+                }}
+              >
+                {clock}
+              </span>
+            </div>
 
             {/* Desktop links */}
             <div className="hidden md:flex items-center gap-1 pl-3">
@@ -127,15 +154,14 @@ export default function Navbar({ visible }: { visible: boolean }) {
               </motion.a>
             </div>
 
-            {/* Mobile menu button */}
-            <div className="flex md:hidden items-center gap-2 pl-3">
+            <div className="flex md:hidden items-center pl-3 ml-auto">
               <button
-                onClick={() => setMobileOpen(!mobileOpen)}
-                className="p-2 rounded-full"
+                onClick={toggleTheme}
+                className="p-1.5 rounded-full"
                 style={{ color: isDark ? "#eeeaff" : "#1a1a2e" }}
-                aria-label="Toggle menu"
+                aria-label="Toggle theme"
               >
-                {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+                {isDark ? <Sun size={12} /> : <Moon size={12} />}
               </button>
             </div>
           </motion.nav>
@@ -188,7 +214,10 @@ export default function Navbar({ visible }: { visible: boolean }) {
               </motion.button>
             </motion.div>
           </div>
-        </div>
+          </div>
+
+          
+        </>
       )}
     </AnimatePresence>
   );

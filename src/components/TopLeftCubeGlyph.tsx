@@ -22,7 +22,7 @@ export default function TopLeftCubeGlyph() {
   return (
     <div
       ref={rootRef}
-      className={`fixed top-4 left-4 z-[980] hidden md:block top-left-cube ${runaway ? "runaway" : ""}`}
+      className={`fixed top-4 left-4 z-[980] hidden lg:block top-left-cube ${runaway ? "runaway" : ""}`}
       onMouseEnter={triggerRunaway}
       onTouchStart={triggerRunaway}
     >

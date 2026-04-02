@@ -21,7 +21,7 @@ export default function Loader({ onComplete }: { onComplete: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-[10000] flex items-center justify-center flex-col"
+      className="fixed inset-0 z-[10000] flex items-center justify-center flex-col w-screen h-screen"
       style={{
         background: "#111111",
         animation: exiting ? "exitSlide 0.7s cubic-bezier(0.76,0,0.24,1) forwards" : undefined,
@@ -29,12 +29,12 @@ export default function Loader({ onComplete }: { onComplete: () => void }) {
     >
       <div className="relative flex items-center justify-center">
         <span
-          className="text-transparent"
+          className="text-transparent whitespace-nowrap"
           style={{
             fontFamily: "var(--font-bebas)",
-            fontSize: "clamp(80px, 18vw, 150px)",
+            fontSize: "clamp(34px, 12vw, 150px)",
             WebkitTextStroke: "2px #f8f7f4",
-            letterSpacing: 4,
+            letterSpacing: 3,
           }}
         >
           AYUSH R. GUPTA
@@ -47,11 +47,12 @@ export default function Loader({ onComplete }: { onComplete: () => void }) {
           }}
         >
           <span
+            className="whitespace-nowrap"
             style={{
               fontFamily: "var(--font-bebas)",
-              fontSize: "clamp(80px, 18vw, 150px)",
+              fontSize: "clamp(34px, 12vw, 150px)",
               color: "var(--color-violet)",
-              letterSpacing: 4,
+              letterSpacing: 3,
             }}
           >
             AYUSH R. GUPTA

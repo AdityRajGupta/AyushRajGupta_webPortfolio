@@ -10,7 +10,6 @@ import { GithubIcon, LinkedinIcon } from "./Icons";
 import { useTheme } from "@/context/ThemeContext";
 import { personalInfo } from "@/data/resume";
 import ScrollReveal from "./ScrollReveal";
-import { useState } from "react";
 
 export default function Contact({
   onTriggerMeltdown,
@@ -21,7 +20,6 @@ export default function Contact({
 }) {
   const { theme } = useTheme();
   const isDark = theme === "dark";
-  const [footerGlow, setFooterGlow] = useState({ x: 50, y: 50, active: false });
 
   const socialLinks = [
     {
@@ -47,7 +45,7 @@ export default function Contact({
   ];
 
   return (
-    <footer className="px-[6%] md:px-[10%] pt-24 pb-16 text-center relative z-[1]">
+    <footer className="px-[5%] md:px-[10%] pt-10 md:pt-24 pb-20 md:pb-16 text-center relative z-[1]" id="contact">
       {/* Glow */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -59,11 +57,11 @@ export default function Contact({
 
       <ScrollReveal>
         <h2
-          className="relative mb-4 text-center"
+          className="relative mb-2.5 md:mb-4 text-center"
           style={{
-            fontSize: "clamp(36px, 6vw, 72px)",
+            fontSize: "clamp(22px, 7vw, 72px)",
             fontWeight: 900,
-            letterSpacing: -3,
+            letterSpacing: -1.2,
             color: isDark ? "#eeeaff" : "#1a1a2e",
           }}
         >
@@ -80,11 +78,11 @@ export default function Contact({
         </h2>
 
         <p
-          className="mb-12"
+          className="mb-6 md:mb-12"
           style={{
             fontFamily: "var(--font-dm-mono)",
-            fontSize: 12,
-            letterSpacing: 2,
+            fontSize: 8,
+            letterSpacing: 1.1,
             color: isDark ? "#7a768e" : "#6b7280",
           }}
         >
@@ -93,7 +91,7 @@ export default function Contact({
 
         <a
           href={`mailto:${personalInfo.email}`}
-          className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-white text-[11px] uppercase tracking-[2px] no-underline transition-all duration-300 hover:scale-[1.05] hover:-translate-y-1 hover:shadow-xl mb-14"
+          className="inline-flex items-center gap-1.5 px-4 md:px-8 py-2.5 md:py-4 rounded-full text-white text-[8px] md:text-[11px] uppercase tracking-[1px] md:tracking-[2px] no-underline transition-all duration-300 hover:scale-[1.05] hover:-translate-y-1 hover:shadow-xl mb-6 md:mb-14"
           style={{
             fontFamily: "var(--font-dm-mono)",
             background: "var(--color-violet)",
@@ -103,18 +101,18 @@ export default function Contact({
           <Mail size={14} /> Lets Discuss ! <ArrowRight size={14} />
         </a>
 
-        <div className="flex justify-center gap-4 flex-wrap">
+        <div className="flex justify-center gap-1.5 md:gap-4 flex-wrap">
           {socialLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full no-underline transition-all duration-200 hover:scale-[1.05] hover:-translate-y-1 hover:shadow-xl"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full no-underline transition-all duration-200 hover:scale-[1.05] hover:-translate-y-1 hover:shadow-xl"
               style={{
                 fontFamily: "var(--font-dm-mono)",
-                fontSize: 11,
-                letterSpacing: 2,
+                fontSize: 7.5,
+                letterSpacing: 1,
                 textTransform: "uppercase",
                 color: isDark ? "#7a768e" : "#6b7280",
                 border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
@@ -140,40 +138,16 @@ export default function Contact({
           ))}
         </div>
 
-        <div className="mt-16 relative flex items-center justify-center">
-          <div
-            className="relative overflow-hidden rounded-full px-4 py-2 text-center transition-all duration-300"
-            style={{
-              fontFamily: "var(--font-dm-mono)",
-              fontSize: 10,
-              letterSpacing: 3,
-              color: isDark ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.35)",
-              border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
-              boxShadow: footerGlow.active ? "0 0 18px rgba(124,92,252,0.25)" : "none",
-            }}
-            onMouseMove={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              const x = ((e.clientX - rect.left) / rect.width) * 100;
-              const y = ((e.clientY - rect.top) / rect.height) * 100;
-              setFooterGlow({ x, y, active: true });
-            }}
-            onMouseEnter={() => setFooterGlow((prev) => ({ ...prev, active: true }))}
-            onMouseLeave={() => setFooterGlow((prev) => ({ ...prev, active: false }))}
-          >
-            {/* <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-              style={{
-                opacity: footerGlow.active ? 1 : 0,
-                background: `radial-gradient(180px circle at ${footerGlow.x}% ${footerGlow.y}%, rgba(124,92,252,0.28), transparent 60%)`,
-              }}
-            /> */}
-            {/* <span className="relative z-[1]">© 2026 AYUSH RAJ · THE DATA DOESN&apos;T LIE</span> */}
-          </div>
+        <div className="mt-10 md:mt-16 relative flex items-center justify-center">
           <button
             type="button"
-            className="dont-touch-btn absolute bottom-0 left-1/2 -translate-x-1/2"
+            className="dont-touch-btn"
             onClick={onTriggerMeltdown}
+            onTouchStart={(e) => e.preventDefault()}
+            onTouchEnd={(e) => {
+              e.preventDefault();
+              onTriggerMeltdown();
+            }}
             disabled={isMeltdown}
           >
             <span>Don&apos;t Touch</span>

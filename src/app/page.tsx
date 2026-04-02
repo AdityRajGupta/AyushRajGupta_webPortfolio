@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Loader from "@/components/Loader";
 import Navbar from "@/components/Navbar";
 import NebulaBackground from "@/components/NebulaBackground";
@@ -16,16 +16,25 @@ import Contact from "@/components/Contact";
 import TopLeftCubeGlyph from "@/components/TopLeftCubeGlyph";
 
 export default function Home() {
+  const [mounted, setMounted] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
   const [isMeltdown, setIsMeltdown] = useState(false);
   const [showReloadPrompt, setShowReloadPrompt] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const triggerMeltdown = () => {
     if (isMeltdown) return;
     setIsMeltdown(true);
     setShowReloadPrompt(false);
-    window.setTimeout(() => setShowReloadPrompt(true), 8600);
+    window.setTimeout(() => setShowReloadPrompt(true), 14600);
   };
+
+  if (!mounted) {
+    return <div className="min-h-screen" />;
+  }
 
   return (
     <div className={isMeltdown ? "meltdown-active" : ""}>

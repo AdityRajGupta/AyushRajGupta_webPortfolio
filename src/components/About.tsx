@@ -11,7 +11,7 @@ export default function About() {
   const [glow, setGlow] = useState({ x: 50, y: 50, active: false });
 
   return (
-    <section className="px-[6%] md:px-[10%] py-24 relative z-[1]" id="about">
+    <section className="px-[5%] md:px-[10%] py-10 md:py-24 relative z-[1]" id="about">
       <ScrollReveal>
         <span
           className="block mb-3.5"
@@ -26,12 +26,12 @@ export default function About() {
           04. About
         </span>
         <h2
-          className="mb-14"
+          className="mb-6 md:mb-14"
           style={{
-            fontSize: "clamp(32px, 5vw, 60px)",
+            fontSize: "clamp(22px, 6vw, 60px)",
             fontWeight: 900,
             lineHeight: 0.95,
-            letterSpacing: -2,
+            letterSpacing: -1.2,
             color: isDark ? "#eeeaff" : "#1a1a2e",
           }}
         >
@@ -49,10 +49,10 @@ export default function About() {
         </h2>
       </ScrollReveal>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 md:gap-6">
         <ScrollReveal delay={0.1}>
           <div
-            className="p-8 md:p-12 rounded-3xl h-full relative overflow-hidden transition-all duration-300 hover:scale-[1.05] hover:-translate-y-1 hover:shadow-xl"
+              className="p-3.5 md:p-12 rounded-xl md:rounded-3xl h-full relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:shadow-xl"
             style={{
               background: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.02)",
               backdropFilter: "blur(16px)",
@@ -60,12 +60,12 @@ export default function About() {
             }}
           >
             <div
-              className="mb-7"
-              style={{
-                fontSize: "clamp(20px, 2.8vw, 30px)",
+                className="mb-3 md:mb-7"
+                style={{
+                  fontSize: "clamp(14px, 4.2vw, 30px)",
                 fontWeight: 800,
-                lineHeight: 1.3,
-                letterSpacing: -1,
+                  lineHeight: 1.2,
+                  letterSpacing: -0.4,
                 color: isDark ? "#eeeaff" : "#1a1a2e",
               }}
             >
@@ -76,9 +76,9 @@ export default function About() {
             <div
               style={{
                 fontFamily: "var(--font-dm-mono)",
-                fontSize: 13,
+                fontSize: 8.5,
                 color: isDark ? "#7a768e" : "#6b7280",
-                lineHeight: 2,
+                lineHeight: 1.45,
               }}
             >
               {personalInfo.profileSummary}
@@ -91,7 +91,7 @@ export default function About() {
 
         <ScrollReveal delay={0.2}>
           <div
-            className="p-8 md:p-12 rounded-3xl h-full relative overflow-hidden transition-all duration-300 hover:scale-[1.05] hover:-translate-y-1 hover:shadow-xl"
+              className="p-3.5 md:p-12 rounded-xl md:rounded-3xl h-full relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:shadow-xl"
             style={{
               background: isDark ? "#000" : "#1a1a2e",
               border: `1px solid rgba(124,92,252,0.2)`,
@@ -124,8 +124,8 @@ export default function About() {
               className="relative z-[1]"
               style={{
                 fontFamily: "var(--font-dm-mono)",
-                fontSize: 13,
-                lineHeight: 2,
+                 fontSize: 8.5,
+                 lineHeight: 1.45,
               }}
             >
               <div style={{ color: "#555" }}>{"// ayushProfile.java"}</div>

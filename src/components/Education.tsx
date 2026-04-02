@@ -9,7 +9,7 @@ export default function Education() {
   const isDark = theme === "dark";
 
   return (
-    <section className="px-[6%] md:px-[10%] py-24 relative z-[1]" id="education">
+    <section className="px-[5%] md:px-[10%] py-10 md:py-24 relative z-[1]" id="education">
       <ScrollReveal>
         <span
           className="block mb-3.5"
@@ -24,12 +24,12 @@ export default function Education() {
           01. Education
         </span>
         <h2
-          className="mb-14"
+          className="mb-6 md:mb-14"
           style={{
-            fontSize: "clamp(32px, 5vw, 60px)",
+            fontSize: "clamp(22px, 6vw, 60px)",
             fontWeight: 900,
             lineHeight: 0.95,
-            letterSpacing: -2,
+            letterSpacing: -1.2,
             color: isDark ? "#eeeaff" : "#1a1a2e",
           }}
         >
@@ -47,11 +47,11 @@ export default function Education() {
         </h2>
       </ScrollReveal>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2.5 md:gap-4">
         {education.map((item, i) => (
           <ScrollReveal key={`${item.degree}-${item.year}`} delay={i * 0.08}>
             <div
-              className="p-6 md:p-9 rounded-2xl grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4 md:gap-10 items-start transition-all duration-300 hover:scale-[1.05] hover:-translate-y-1 hover:shadow-xl"
+              className="p-3.5 md:p-9 rounded-xl md:rounded-2xl grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-10 items-start transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:shadow-xl"
               style={{
                 background: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.02)",
                 backdropFilter: "blur(16px)",
@@ -77,8 +77,8 @@ export default function Education() {
               <div
                 style={{
                   fontFamily: "var(--font-dm-mono)",
-                  fontSize: 11,
-                  letterSpacing: 2,
+                  fontSize: 8,
+                  letterSpacing: 1.2,
                   color: isDark ? "#7a768e" : "#6b7280",
                 }}
               >
@@ -87,7 +87,7 @@ export default function Education() {
 
               <div>
                 <h3
-                  className="text-xl font-extrabold mb-1.5"
+                  className="text-sm md:text-xl font-extrabold mb-1"
                   style={{
                     letterSpacing: -0.5,
                     color: isDark ? "#eeeaff" : "#1a1a2e",
@@ -96,11 +96,11 @@ export default function Education() {
                   {item.degree}
                 </h3>
                 <div
-                  className="mb-2 uppercase"
-                  style={{
-                    fontFamily: "var(--font-dm-mono)",
-                    fontSize: 11,
-                    letterSpacing: 2,
+                    className="mb-1 uppercase"
+                    style={{
+                      fontFamily: "var(--font-dm-mono)",
+                      fontSize: 8,
+                      letterSpacing: 1.1,
                     color: "var(--color-violet)",
                   }}
                 >
@@ -109,9 +109,9 @@ export default function Education() {
                 <div
                   style={{
                     fontFamily: "var(--font-dm-mono)",
-                    fontSize: 12,
-                    color: isDark ? "#7a768e" : "#6b7280",
-                    lineHeight: 1.8,
+                      fontSize: 8.5,
+                      color: isDark ? "#7a768e" : "#6b7280",
+                      lineHeight: 1.4,
                   }}
                 >
                   {item.institution}
