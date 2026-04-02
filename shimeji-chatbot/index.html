@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AyushBot Shimeji</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="demo-shell">
+      <h1>AyushBot + Mascot Demo</h1>
+      <p>Click the mascot to chat.</p>
+    </main>
+
+    <div id="mascot-root" class="mascot-root" aria-live="polite">
+      <div class="mascot-stage" id="mascotStage">
+        <button id="mascotBtn" class="mascot-btn" type="button" aria-label="Open AyushBot chat">
+          <span class="tooltip" id="mascotTooltip">Talk to me 👋</span>
+          <img src="/ayush.png" alt="Ayush mascot" class="mascot-img" draggable="false" />
+          <span class="mascot-shadow" aria-hidden="true"></span>
+        </button>
+
+        <section id="chatBox" class="chatbox" aria-label="AyushBot chat" aria-hidden="true">
+          <header class="chatbox-header">
+            <span>AyushBot 🤖</span>
+            <button id="chatClose" class="chat-close" type="button" aria-label="Close chat">×</button>
+          </header>
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="chatForm" class="chat-input-wrap">
+            <input id="chatInput" type="text" placeholder="Ask something..." autocomplete="off" />
+            <button type="submit">Send</button>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

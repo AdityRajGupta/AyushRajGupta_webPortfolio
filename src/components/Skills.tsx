@@ -15,11 +15,9 @@ export default function Skills() {
     <section className="px-[4.5%] md:px-[10%] py-7 md:py-24 relative z-[1]" id="skills">
       <ScrollReveal>
         <span
-          className="block mb-2"
+          className="block mb-2 text-[8px] md:text-[10px] tracking-[2.2px] md:tracking-[4px]"
           style={{
             fontFamily: "var(--font-dm-mono)",
-            fontSize: 8,
-            letterSpacing: 2.2,
             textTransform: "uppercase",
             color: "var(--color-violet)",
           }}
@@ -64,14 +62,12 @@ export default function Skills() {
                  className="flex flex-wrap gap-1"
                >
                  <span
-                    className="px-1.5 py-0.5 rounded-full"
+                    className="px-1.5 py-0.5 md:px-3.5 md:py-1.5 rounded-full text-[6.5px] md:text-[10px] tracking-[0.6px] md:tracking-[1.3px]"
                     style={{
                       fontFamily: "var(--font-dm-mono)",
-                      fontSize: 6.5,
-                      letterSpacing: 0.6,
-                    border: `1px solid ${isDark ? "rgba(124,92,252,0.45)" : "rgba(124,92,252,0.35)"}`,
-                    color: "var(--color-violet)",
-                    background: isDark ? "rgba(124,92,252,0.12)" : "rgba(124,92,252,0.08)",
+                     border: `1px solid ${isDark ? "rgba(124,92,252,0.45)" : "rgba(124,92,252,0.35)"}`,
+                     color: "var(--color-violet)",
+                     background: isDark ? "rgba(124,92,252,0.12)" : "rgba(124,92,252,0.08)",
                   }}
                 >
                   {category.label}:
@@ -82,15 +78,13 @@ export default function Skills() {
                     href={getSkillUrl(skill)}
                     target="_blank"
                     rel="noopener noreferrer"
-                     className="px-1.5 py-0.5 rounded-full transition-colors duration-150 cursor-pointer no-underline"
-                    whileHover={{ y: -0.5 }}
-                    style={{
-                      fontFamily: "var(--font-dm-mono)",
-                        fontSize: 6.5,
-                        letterSpacing: 0.6,
-                      border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
-                      color: isDark ? "#7a768e" : "#6b7280",
-                      background: isDark ? "rgba(255,255,255,0.025)" : "rgba(0,0,0,0.02)",
+                     className="px-1.5 py-0.5 md:px-3.5 md:py-1.5 rounded-full transition-colors duration-150 cursor-pointer no-underline text-[6.5px] md:text-[10px] tracking-[0.6px] md:tracking-[1.3px]"
+                     whileHover={{ y: -0.5 }}
+                     style={{
+                       fontFamily: "var(--font-dm-mono)",
+                       border: `1px solid ${isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
+                       color: isDark ? "#7a768e" : "#6b7280",
+                       background: isDark ? "rgba(255,255,255,0.025)" : "rgba(0,0,0,0.02)",
                     }}
                   >
                     {skill}
